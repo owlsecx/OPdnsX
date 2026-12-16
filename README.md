@@ -19,8 +19,7 @@ Authoritative · Recursor · dnsdist · Lua · API · AXFR · DNS UPDATE · DNSS
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only name servers you own or
-> are explicitly permitted to assess.
+> ⚠️ **AUTHORISED USE ONLY** — Audit only name servers you own or are explicitly permitted to assess. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -59,6 +58,12 @@ whole deployment with the hardened config to fix it.
 - **Exports** — TXT / Markdown / JSON / CSV / SARIF, `--fail-on` CI gate
 - **Hardened templates** (`--template`), rule catalogue, **self-test** (`--demo`)
 - Interactive menu-driven TUI and a full non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
 
 ## 📥 Install
 
