@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opdnsx"
+version = "1.0"
+description = "PowerDNS configuration hardening auditor — Authoritative (pdns.conf), Recursor (recursor.conf/recursor.yml) and dnsdist (Lua); a YAML-lite parser and static Lua analysis build a per-daemon model, then check API exposure, AXFR/UPDATE, DNSSEC, ACLs, backend credentials, control sockets, secrets and permissions with CWE/ATT&CK, A–F grade and SARIF export"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "GPL-3.0" }
+authors = [{ name = "khaled.s.haddad" }]
+keywords = ["powerdns", "pdns", "recursor", "dnsdist", "dnssec", "axfr", "dns", "audit", "owlsec"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+
+[project.urls]
+Homepage = "https://owlsec.org"
+
+[project.scripts]
+OPdnsX = "opdnsx.entry_point:main"
+
+[tool.setuptools]
+packages = ["opdnsx"]

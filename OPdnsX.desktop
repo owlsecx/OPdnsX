@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OPdnsX
+GenericName=PowerDNS Config Hardening Auditor
+Comment=PowerDNS configuration hardening auditor — Authoritative, Recursor & dnsdist; API, AXFR, UPDATE, DNSSEC, ACLs, backends, secrets, perms; CWE/ATT&CK, A–F grade & SARIF
+Exec=x-terminal-emulator -e bash -c "OPdnsX; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=OScan;
+Keywords=OPdnsX;owlsec;powerdns;pdns;recursor;dnsdist;dnssec;axfr;dns;audit;
+StartupNotify=true
