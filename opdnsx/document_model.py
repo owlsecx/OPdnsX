@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 import re
+from typing import TYPE_CHECKING as _TYPE_CHECKING
 
 from .config import CONFIG
 from .fs_context import is_reference, tb
@@ -10,6 +11,9 @@ from .knowledge_base import _ALIASES, _LEGACY_TERMS, _REMOVED, _SECRET_KEY_RE, _
 from .lua_helpers import lua_balanced, lua_strings, lua_strip_comments
 from .rule_catalogue import finding
 from .yaml_lite import parse_yaml_lite
+
+if _TYPE_CHECKING:
+    from .fs_context import Ctx
 
 # ═══════════════════════════════════════════════════════════════
 # DOCUMENT MODEL  (one daemon configuration incl. include-dir)
