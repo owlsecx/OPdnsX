@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 import re
@@ -133,7 +134,7 @@ def check_scripts(d: Doc, keys: Tuple[str, ...]) -> List[Dict[str, Any]]:
         p = _script_path(d, k)
         if p is None:
             continue
-        if not p.is_file():
+        if not path_is_file(p):
             ff.append(d.f("OPX-068", k, _ev(k, d.get(k))))
             continue
         disp = d.disp(p)

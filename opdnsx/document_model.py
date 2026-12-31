@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_dir, path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 import re
@@ -28,6 +29,17 @@ _LUA_CALL_RE = re.compile(
 
 _MAX_READ = 4 * 1024 * 1024
 
+def _is_yaml(p: Path) -> bool:
+    """True if the first setting is a YAML section, not `name=value`."""
+    try:
+        text = p.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return False
+    first = next((ln for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")
+                  and ln.strip() != "---"), "")
+    return re.match(r"[a-z_]+:\s*(?:#.*)?$", first) is not None
+
+
 class Doc:
     def __init__(self, product: str, main: Path, ctx: "Ctx", display: str) -> None:
         self.product = product
@@ -36,6 +48,8 @@ class Doc:
         self.display = display
         self.fmt = "lua" if product == "dnsdist" else ("yaml" if main.suffix.lower() in (".yml", ".yaml")
                                                         else "conf")
+        if self.fmt == "conf" and product == "recursor" and _is_yaml(main):
+            self.fmt = "yaml"           # Recursor 5 reads YAML from recursor.conf too
         self.paths: List[Path] = []
         self.texts: Dict[str, str] = {}
         self.kv: Dict[str, Tuple[str, str, int]] = {}
@@ -114,10 +128,10 @@ class Doc:
             inc = self.get("include-dir")
             if inc:
                 d = self.ctx.real(inc, p.parent)
-                if d.is_dir():
+                if path_is_dir(d):
                     self.include_dirs.append(d)
                     for f in sorted(d.glob("*.conf"))[: int(CONFIG.get("max_files", 400))]:
-                        if f.is_file():
+                        if path_is_file(f):
                             self._load_conf(f, 1)
 
     def _flatten(self, obj: Any, prefix: str, lm: Dict[str, int], disp: str) -> None:
@@ -162,17 +176,17 @@ class Doc:
         if depth == 0:
             self.yaml_data = data
             for sib in ("recursor.conf",):
-                if (p.parent / sib).is_file():
+                if p.name != sib and path_is_file(p.parent / sib):
                     self.pre.append(finding("OPX-064", file=disp, evidence="sibling " + sib + " ignored"))
         self._flatten(data, "", lm, disp)
         if depth == 0:
             inc = self.get("include-dir")
             if inc:
                 d = self.ctx.real(inc, p.parent)
-                if d.is_dir():
+                if path_is_dir(d):
                     self.include_dirs.append(d)
                     for f in sorted(list(d.glob("*.yml")) + list(d.glob("*.yaml"))):
-                        if f.is_file():
+                        if path_is_file(f):
                             self._load_yaml(f, 1)
 
     def _load_lua(self, p: Path, depth: int) -> None:
@@ -194,10 +208,10 @@ class Doc:
                     ss = lua_strings(args)
                     if ss:
                         d = self.ctx.real(ss[0], p.parent)
-                        if d.is_dir():
+                        if path_is_dir(d):
                             self.include_dirs.append(d)
                             for f in sorted(d.glob("*.conf")):
-                                if f.is_file():
+                                if path_is_file(f):
                                     self._load_lua(f, 1)
 
     # ── accessors ────────────────────────────────────────────────────────────

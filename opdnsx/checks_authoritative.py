@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists
 from typing import Any, Dict, List, Tuple
 import re
 
@@ -120,7 +121,7 @@ def check_backends(d: Doc) -> List[Dict[str, Any]]:
         if not v:
             continue
         p = d.ctx.real(v, d.main.parent)
-        if p.exists() and (is_world_readable(p) or is_world_writable(p)):
+        if path_exists(p) and (is_world_readable(p) or is_world_writable(p)):
             ff.append(finding("OPX-033", file=d.disp(p), evidence=k + " mode " + mode_str(p)))
     return ff
 

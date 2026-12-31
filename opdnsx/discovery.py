@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_entries, path_is_dir, path_is_file
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 import os
@@ -48,7 +49,7 @@ def discover(root: Path, limit: Optional[int] = None) -> Dict[str, List[Path]]:
     limit = limit or int(CONFIG.get("max_files", 400))
     maxd = int(CONFIG.get("max_depth", 8))
     found: Dict[str, List[Path]] = {"auth": [], "recursor": [], "dnsdist": []}
-    bases = [root / d for d in _WALK_DIRS if (root / d).is_dir()]
+    bases = [root / d for d in _WALK_DIRS if path_is_dir(root / d)]
     n = 0
     seen: Set[str] = set()
     for base in bases:
@@ -60,7 +61,7 @@ def discover(root: Path, limit: Optional[int] = None) -> Dict[str, List[Path]]:
             for name in sorted(fn):
                 p = Path(dp) / name
                 kind = classify_path(p)
-                if not kind or not p.is_file() or str(p) in seen:
+                if not kind or not path_is_file(p) or str(p) in seen:
                     continue
                 seen.add(str(p))
                 found[kind].append(p)
@@ -72,8 +73,8 @@ def discover(root: Path, limit: Optional[int] = None) -> Dict[str, List[Path]]:
 def expand_input(p: Path) -> Dict[str, List[Path]]:
     """A directory given on the command line: find main config files inside (non-recursive)."""
     out: Dict[str, List[Path]] = {"auth": [], "recursor": [], "dnsdist": []}
-    for f in sorted(p.iterdir()):
+    for f in sorted(path_entries(p)):
         k = classify_path(f)
-        if k and f.is_file():
+        if k and path_is_file(f):
             out[k].append(f)
     return out

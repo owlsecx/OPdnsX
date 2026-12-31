@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_exists, path_is_dir
 from pathlib import Path
 from typing import Any, Dict, List, Set, Tuple
 import time
@@ -114,13 +115,13 @@ def audit_targets(targets: Dict[str, List[Path]], ctx: Ctx) -> Dict[str, Any]:
     for product in ("auth", "recursor", "dnsdist"):
         files: List[Tuple[str, Path]] = []
         for p in targets.get(product, []):
-            if p.is_dir():
+            if path_is_dir(p):
                 for k, v in expand_input(p).items():
                     files.extend((k, x) for x in v)
             else:
                 files.append((product, p))
         for kind, f in files:
-            key = str(f.resolve()) if f.exists() else str(f)
+            key = str(f.resolve()) if path_exists(f) else str(f)
             if key in seen:
                 continue
             seen.add(key)

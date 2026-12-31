@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .presence import path_is_file
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -20,7 +21,7 @@ def _read_list_file(d: Doc, k: str) -> Optional[List[str]]:
     p = _script_path(d, k)
     if p is None:
         return None
-    if not p.is_file():
+    if not path_is_file(p):
         return []
     try:
         lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
@@ -34,7 +35,7 @@ def check_rec_acl(d: Doc) -> List[Dict[str, Any]]:
     entries = addr_list(raw) if raw is not None else []
     if d.has("allow-from-file"):
         fl = _read_list_file(d, "allow-from-file")
-        if fl == [] and not (_script_path(d, "allow-from-file") or Path("")).is_file():
+        if fl == [] and not path_is_file(_script_path(d, "allow-from-file") or Path("")):
             ff.append(d.f("OPX-065", "allow-from-file", _ev("allow-from-file", d.get("allow-from-file"))))
         entries += fl or []
     if raw is None and not d.has("allow-from-file"):
@@ -114,7 +115,7 @@ def check_rec_forward(d: Doc) -> List[Dict[str, Any]]:
             zones.append((z, addrs, rec, k))
     if d.has("forward-zones-file"):
         p = _script_path(d, "forward-zones-file")
-        if p is not None and not p.is_file():
+        if p is not None and not path_is_file(p):
             ff.append(d.f("OPX-065", "forward-zones-file", _ev("forward-zones-file", d.get("forward-zones-file"))))
         for line in _read_list_file(d, "forward-zones-file") or []:
             for z, addrs in fz_parse(line):

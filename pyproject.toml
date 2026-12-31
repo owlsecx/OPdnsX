@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opdnsx"
-version = "1.0"
+version = "2.0.0"
 description = "PowerDNS configuration hardening auditor — Authoritative (pdns.conf), Recursor (recursor.conf/recursor.yml) and dnsdist (Lua); a YAML-lite parser and static Lua analysis build a per-daemon model, then check API exposure, AXFR/UPDATE, DNSSEC, ACLs, backend credentials, control sockets, secrets and permissions with CWE/ATT&CK, A–F grade and SARIF export"
 readme = "README.md"
 requires-python = ">=3.8"
