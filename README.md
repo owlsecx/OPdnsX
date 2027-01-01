@@ -19,7 +19,7 @@ Authoritative · Recursor · dnsdist · Lua · API · AXFR · DNS UPDATE · DNSS
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** Audit only name servers you own or
+> ⚠️ **AUTHORISED USE ONLY** Audit only name servers you own or
 > are explicitly permitted to assess.
 
 ## 📌 Overview
